@@ -29,7 +29,7 @@ export const sampleEvents: EventsProperties[] = [
     },
     {
         id: 3,
-        name: "Tech Conference 2025",
+        name: "Web Dev Workshop",
         date: "2025-02-10T10:00:00.000Z",
         capacity: 30,
         registrationCount: 30
