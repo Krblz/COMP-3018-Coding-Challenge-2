@@ -66,17 +66,17 @@ export const calculatePopularity = (eventId: number): string => {
     return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%" + " Popularity Tier: " + [popularityTier];
 };
 
-export const createEvent = (item: string): string => {
-    // Logic to add a new item to the database
-    return "Item added";
+export const createEvent = (event: string): string => {
+    // Logic to add a new event to the database
+    return "Event added";
 };
 
 export const updateItem = (id: number, item: string): string => {
-    // Logic to update an item in the database
-    return "Item updated";
+    // Logic to update an event in the database
+    return "Event updated";
 };
 
 export const deleteItem = (id: number): string => {
-    // Logic to delete an item from the database
-    return "Item deleted";
+    // Logic to delete an event from the database
+    return "Event deleted";
 };

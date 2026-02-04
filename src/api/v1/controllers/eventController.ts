@@ -1,12 +1,24 @@
 import { Request, Response } from "express";
+import * as eventService from "../services/eventServices"
 
 export const getAllEvents = (req: Request, res: Response) => {
-    // Logic to get all Events
-    res.status(200).send("Get all Events");
+    const events = string[] = eventService.getAllEvents();
+    res.status(200).json({ message: "Get all Events", data: events });
+};
+
+export const getEvent = (req: Request, res: Response) => {
+    const event: number = req.body;
+    eventService.getEvent(event);
+    res.status(201).send({ message: "Get all Events", data: event });
+};
+
+export const calculatePopularity = (req: Request, res: Response) => {
+    const event: number = req.body;
+    eventService.calculatePopularity(event);
+    res.status(201).send({ message: "Get all Events", data: event });
 };
 
 export const createEvent = (req: Request, res: Response) => {
-    // Logic to create a new Event
     res.status(201).send("Create a new Event");
 };
 

@@ -1,4 +1,12 @@
 import express, { Express } from "express";
+import {
+    getAllEvents,
+    getEvent,
+    calculatePopularity,
+    createEvent,
+    updateEvent,
+    deleteEvent
+} from "../controllers";
 
 const app: Express = express();
 
