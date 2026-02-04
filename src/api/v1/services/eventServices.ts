@@ -48,7 +48,22 @@ export const getEvent = (id: number): EventsProperties | null => {
 export const calculatePopularity = (eventId: number): string => {
     const event = eventList.find(events => events.id === eventId);
     const popularityScore = (event.registrationCount / event.capacity) * 100;
-    return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%";
+    let popularityTier;
+    switch (true) {
+        case (popularityScore >= 90):            
+            popularityTier = "Hot";
+        case (popularityScore <= 89):            
+            popularityTier = "Popular";   
+        case (popularityScore <= 69):            
+            popularityTier = "Moderate";   
+        case (popularityScore <= 49):            
+            popularityTier = "Building";   
+        case (popularityScore < 25):            
+            popularityTier = "New";       
+        default:
+            break;
+    }
+    return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%" + " Popularity Tier: " + [popularityTier];
 };
 
 export const createEvent = (item: string): string => {
