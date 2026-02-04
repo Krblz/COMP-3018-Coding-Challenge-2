@@ -10,9 +10,9 @@ export interface EventsProperties {
 }
 
 /**
- * Sample Events
+ * Event List
  */
-export const sampleEvents: EventsProperties[] = [
+export const eventList: EventsProperties[] = [
     {
         id: 1,
         name: "Tech Conference 2025",
@@ -35,3 +35,33 @@ export const sampleEvents: EventsProperties[] = [
         registrationCount: 30
     }
 ]
+
+
+export const getAllEvents = (): EventsProperties[] => {
+    return eventList;
+};
+
+export const getEvent = (id: number): EventsProperties | null => {
+    return eventList.find(event => event.id === id) || null;
+};
+
+export const calculatePopularity = (eventId: number): string => {
+    const event = eventList.find(events => events.id === eventId);
+    const popularityScore = (event.registrationCount / event.capacity) * 100;
+    return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%";
+};
+
+export const createEvent = (item: string): string => {
+    // Logic to add a new item to the database
+    return "Item added";
+};
+
+export const updateItem = (id: number, item: string): string => {
+    // Logic to update an item in the database
+    return "Item updated";
+};
+
+export const deleteItem = (id: number): string => {
+    // Logic to delete an item from the database
+    return "Item deleted";
+};
