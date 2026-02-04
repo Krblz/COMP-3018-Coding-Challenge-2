@@ -1,4 +1,4 @@
-import express, { Express } from "express";
+import express, { Router } from "express";
 import {
     getAllEvents,
     getEvent,
@@ -8,29 +8,11 @@ import {
     deleteEvent
 } from "../controllers";
 
-const app: Express = express();
+const router: Router = express.Router();
 
-app.get("/api/v1/events", (req, res) => {
-    res.send("Events with Count");
-});
-
-app.get("/api/v1/events/:id", (req, res) => {
-    res.send("Single Event ID");
-});
-
-app.get("/api/v1/events/:id/popularity", (req, res) => {
-    res.send("Event Popularity Score and Tier");
-});
-
-app.post("/api/v1/events", (req, res) => {
-    res.send("Create a new event");
-});
-
-app.put("/api/v1/events/:id", (req, res) => {
-    res.send("Updates an event");
-});
-
-app.delete("/api/v1/events/:id", (req, res) => {
-    res.send("Delete Event");
-});
-
+router.get("/events", getAllEvents);
+router.get("/events/:id", getEvent);
+router.get("/events/:id/popularity", calculatePopularity);
+router.post("/events", createEvent);
+router.put("/events/:id", updateEvent);
+router.delete("/events/:id", deleteEvent);
