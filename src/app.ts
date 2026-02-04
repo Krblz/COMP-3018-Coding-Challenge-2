@@ -1,12 +1,14 @@
 import express, { Express } from "express";
 
-// Initialize Express application
+// import the Event routes from the new routes file
+import eventRoutes from "./api/v1/routes/eventRoutes";
+
 const app: Express = express();
 
-// Define a route
-app.get("/", (req, res) => {
-    res.send("Hello, World!");
-});
+app.use(express.json());
+
+// Route handler for events
+app.use("/api/v1", eventRoutes);
 
 app.get("/api/v1/health", (req, res) => {
     res.json({

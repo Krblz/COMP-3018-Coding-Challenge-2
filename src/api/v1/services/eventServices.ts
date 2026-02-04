@@ -45,38 +45,44 @@ export const getEvent = (id: number): EventsProperties | null => {
     return eventList.find(event => event.id === id) || null;
 };
 
-export const calculatePopularity = (eventId: number): string => {
+export const calculatePopularity = (eventId: number): string | null => {
     const event = eventList.find(events => events.id === eventId);
+    
+    if (!event) {
+        return null;
+    }
+
     const popularityScore = (event.registrationCount / event.capacity) * 100;
     let popularityTier;
+
     switch (true) {
         case (popularityScore >= 90):            
             popularityTier = "Hot";
-        case (popularityScore <= 89):            
+        case (popularityScore >= 89):            
             popularityTier = "Popular";   
-        case (popularityScore <= 69):            
+        case (popularityScore >= 69):            
             popularityTier = "Moderate";   
-        case (popularityScore <= 49):            
+        case (popularityScore >= 49):            
             popularityTier = "Building";   
         case (popularityScore < 25):            
             popularityTier = "New";       
         default:
             break;
     }
-    return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%" + " Popularity Tier: " + [popularityTier];
+    return event.name + " Popularity Score: " + popularityScore.toFixed(1) + "%" + " Popularity Tier: " + popularityTier;
 };
 
-export const createEvent = (event: string): string => {
-    // Logic to add a new event to the database
-    return "Event added";
-};
+// export const createEvent = (event: string): string => {
+//     // Logic to add a new event to the database
+//     return "Event added";
+// };
 
-export const updateItem = (id: number, item: string): string => {
-    // Logic to update an event in the database
-    return "Event updated";
-};
+// export const updateItem = (id: number, item: string): string => {
+//     // Logic to update an event in the database
+//     return "Event updated";
+// };
 
-export const deleteItem = (id: number): string => {
-    // Logic to delete an event from the database
-    return "Event deleted";
-};
+// export const deleteItem = (id: number): string => {
+//     // Logic to delete an event from the database
+//     return "Event deleted";
+// };
